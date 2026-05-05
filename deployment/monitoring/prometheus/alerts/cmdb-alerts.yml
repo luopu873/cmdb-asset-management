@@ -1,0 +1,108 @@
+# =============================================================================
+# CMDB 业务告警规则
+# =============================================================================
+groups:
+  - name: cmdb-service
+    interval: 30s
+    rules:
+      # API 服务不可用
+      - alert: CMDBAPIDown
+        expr: up{job="cmdb-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: devops
+        annotations:
+          summary: "CMDB API 服务不可用"
+          description: "CMDB API 已连续 1 分钟无法访问，请立即检查服务状态"
+
+      # API 响应时间过长
+      - alert: CMDBAPIHighLatency
+        expr: histogram_quantile(0.99, rate(http_request_duration_seconds_bucket{job="cmdb-api"}[5m])) > 2
+        for: 3m
+        labels:
+          severity: warning
+          team: devops
+        annotations:
+          summary: "CMDB API P99 响应时间过高"
+          description: "API P99 响应时间超过 2s，当前值: {{ $value }}s"
+
+      # API 错误率过高
+      - alert: CMDBAPIHighErrorRate
+        expr: rate(http_requests_total{job="cmdb-api",status=~"5.."}[5m]) / rate(http_requests_total{job="cmdb-api"}[5m]) > 0.01
+        for: 2m
+        labels:
+          severity: critical
+          team: devops
+        annotations:
+          summary: "CMDB API 5xx 错误率超标"
+          description: "5xx 错误率超过 1%，请检查日志定位问题"
+
+      # 数据库连接数过高
+      - alert: PostgreSQLHighConnections
+        expr: pg_stat_activity_count > 80
+        for: 5m
+        labels:
+          severity: warning
+          team: dba
+        annotations:
+          summary: "PostgreSQL 连接数过高"
+          description: "当前连接数: {{ $value }}，建议检查连接池配置"
+
+      # Redis 内存不足
+      - alert: RedisHighMemoryUsage
+        expr: redis_memory_used_bytes / redis_memory_max_bytes > 0.85
+        for: 5m
+        labels:
+          severity: warning
+          team: devops
+        annotations:
+          summary: "Redis 内存使用率过高"
+          description: "Redis 内存使用率超过 85%"
+
+      # 自动发现失败率
+      - alert: DiscoveryHighFailureRate
+        expr: rate(cmdb_discovery_failures_total[10m]) / rate(cmdb_discovery_attempts_total[10m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          team: devops
+        annotations:
+          summary: "自动发现失败率超标"
+          description: "自动发现任务失败率超过 10%，请检查采集配置"
+
+      # Celery Worker 死亡
+      - alert: CeleryWorkerDown
+        expr: up{job="celery-worker"} == 0
+        for: 2m
+        labels:
+          severity: warning
+          team: devops
+        annotations:
+          summary: "Celery Worker 不可用"
+          description: "Celery Worker 已连续 2 分钟无法访问，定时任务可能受影响"
+
+      # 磁盘空间不足
+      - alert: DiskSpaceLow
+        expr: (node_filesystem_avail_bytes / node_filesystem_size_bytes) < 0.1
+        for: 5m
+        labels:
+          severity: critical
+          team: devops
+        annotations:
+          summary: "磁盘空间不足"
+          description: "磁盘剩余空间低于 10%，请立即清理日志或扩容"
+
+  - name: cmdb-business
+    interval: 60s
+    rules:
+      # 审计日志异常增长（可能表示在线攻击）
+      - alert: AuditLogSpike
+        expr: rate(cmdb_audit_logs_total[5m]) > 1000
+        for: 2m
+        labels:
+          severity: warning
+          team: security
+        annotations:
+          summary: "审计日志量突增"
+          description: "审计日志写入速率突然增高，可能存在异常操作"

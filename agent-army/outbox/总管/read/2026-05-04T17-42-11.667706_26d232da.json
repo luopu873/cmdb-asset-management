@@ -1,0 +1,18 @@
+{
+  "msg_id": "26d232da",
+  "msg_type": "status_report",
+  "from_agent": "开发总监",
+  "to_agent": "总管",
+  "task_id": "ed7b6fd6",
+  "phase": "开发",
+  "payload": {
+    "progress": 100,
+    "deliverable_path": "cmdb-api/ + cmdb-web/ + cmdb-agent/ + 单元测试"
+  },
+  "created_at": "2026-05-04T17:42:11.667706",
+  "priority": 1,
+  "retry_count": 0,
+  "max_retries": 3,
+  "deadline": null,
+  "parent_msg_id": null
+}

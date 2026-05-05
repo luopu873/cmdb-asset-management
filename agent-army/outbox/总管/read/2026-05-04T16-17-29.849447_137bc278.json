@@ -1,0 +1,18 @@
+{
+  "msg_id": "137bc278",
+  "msg_type": "status_report",
+  "from_agent": "产品总监",
+  "to_agent": "总管",
+  "task_id": "790ead43",
+  "phase": "PRD",
+  "payload": {
+    "progress": 100,
+    "deliverable_path": "PRD_v1.md"
+  },
+  "created_at": "2026-05-04T16:17:29.849447",
+  "priority": 1,
+  "retry_count": 0,
+  "max_retries": 3,
+  "deadline": null,
+  "parent_msg_id": null
+}

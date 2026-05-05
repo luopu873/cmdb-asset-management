@@ -1,0 +1,20 @@
+{
+  "msg_id": "5e360fb2",
+  "msg_type": "review_request",
+  "from_agent": "总管",
+  "to_agent": "总管",
+  "task_id": "c6b8db89",
+  "phase": "测试",
+  "payload": {
+    "title": "测试 审核请求",
+    "description": "测试总监 已完成 测试 阶段，请评审交付物。",
+    "deliverable_path": "测试报告 + Bug清单 + 质量结论",
+    "gate": true
+  },
+  "created_at": "2026-05-04T17:42:51.923625",
+  "priority": 2,
+  "retry_count": 0,
+  "max_retries": 3,
+  "deadline": null,
+  "parent_msg_id": null
+}

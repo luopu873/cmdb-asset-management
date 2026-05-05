@@ -1,0 +1,18 @@
+{
+  "msg_id": "4b377b6f",
+  "msg_type": "status_report",
+  "from_agent": "安全总监",
+  "to_agent": "总管",
+  "task_id": "3d27d368",
+  "phase": "安全",
+  "payload": {
+    "progress": 100,
+    "deliverable_path": "security_design_v1.md"
+  },
+  "created_at": "2026-05-04T17:41:03.297207",
+  "priority": 1,
+  "retry_count": 0,
+  "max_retries": 3,
+  "deadline": null,
+  "parent_msg_id": null
+}

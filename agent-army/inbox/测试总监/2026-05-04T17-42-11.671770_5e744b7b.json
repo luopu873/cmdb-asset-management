@@ -1,0 +1,21 @@
+{
+  "msg_id": "5e744b7b",
+  "msg_type": "task_assign",
+  "from_agent": "总管",
+  "to_agent": "测试总监",
+  "task_id": "c6b8db89",
+  "phase": "测试",
+  "payload": {
+    "title": "阶段7: 测试",
+    "description": "搭建CMDB资产管理系统，支持服务器自动发现和拓扑关系",
+    "previous_phase": "开发",
+    "previous_deliverable": "cmdb-api/ + cmdb-web/ + cmdb-agent/ + 单元测试",
+    "deliverable_template": "测试报告 + Bug清单 + 质量结论"
+  },
+  "created_at": "2026-05-04T17:42:11.671770",
+  "priority": 1,
+  "retry_count": 0,
+  "max_retries": 3,
+  "deadline": "2026-05-05T01:42:11.671108",
+  "parent_msg_id": null
+}

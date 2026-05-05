@@ -1,0 +1,21 @@
+{
+  "msg_id": "5393116f",
+  "msg_type": "task_assign",
+  "from_agent": "总管",
+  "to_agent": "开发总监",
+  "task_id": "ed7b6fd6",
+  "phase": "开发",
+  "payload": {
+    "title": "阶段6: 开发",
+    "description": "搭建CMDB资产管理系统，支持服务器自动发现和拓扑关系",
+    "previous_phase": "数据",
+    "previous_deliverable": "data_model_v1.md + migration_v1.sql",
+    "deliverable_template": "完整可运行代码 + 单元测试 + API文档"
+  },
+  "created_at": "2026-05-04T17:41:36.087314",
+  "priority": 1,
+  "retry_count": 0,
+  "max_retries": 3,
+  "deadline": "2026-05-05T17:41:36.086821",
+  "parent_msg_id": null
+}

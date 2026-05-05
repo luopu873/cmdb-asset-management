@@ -1,0 +1,20 @@
+{
+  "msg_id": "f9240986",
+  "msg_type": "review_request",
+  "from_agent": "总管",
+  "to_agent": "总管",
+  "task_id": "790ead43",
+  "phase": "PRD",
+  "payload": {
+    "title": "PRD 审核请求",
+    "description": "产品总监 已完成 PRD 阶段，请评审交付物。",
+    "deliverable_path": "PRD_v1.md",
+    "gate": true
+  },
+  "created_at": "2026-05-04T16:17:29.851266",
+  "priority": 2,
+  "retry_count": 0,
+  "max_retries": 3,
+  "deadline": null,
+  "parent_msg_id": null
+}

@@ -1,0 +1,148 @@
+#!/usr/bin/env bash
+# CMDB Agent Army - 总管统一入口
+# 支持: 启动守护进程、CLI 控制、状态查看、自动修复
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CORE_DIR="$SCRIPT_DIR/core"
+CLI="$CORE_DIR/cli/commander_cli.py"
+DAEMON="$CORE_DIR/daemon.py"
+PIDFILE="$SCRIPT_DIR/state/commander.pid"
+
+log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"; }
+
+show_help() {
+    cat <<'EOF'
+🎯 CMDB Agent Army - Commander 总管系统
+
+用法: ./commander <命令> [参数]
+
+命令:
+  daemon <需求>    启动7×24守护进程（自带 init）
+  daemon-stop       停止守护进程
+  init <需求>      初始化项目
+  tick              执行一次调度 tick
+  status            查看项目状态
+  board             打印 Kanban 看板
+  approve <tid>     审核通过任务
+  reject <tid>      审核打回任务（需提供 --reason）
+  health            检查所有 Agent 健康
+  recover           执行自动修复
+  report            手动发送进度汇报
+  inbox             查看总管 inbox
+  send              手动发消息给 Agent
+  cli               交互式 CLI（保留，目前通过 python 命令行）
+
+示例:
+  ./commander daemon "搭建CMDB系统，支持服务器自动发现"
+  ./commander tick
+  ./commander status
+  ./commander approve TASK-001
+  ./commander reject TASK-001 --reason "缺少安全设计"
+  ./commander health
+  ./commander recover
+
+EOF
+}
+
+# 确保 Python 可用
+if ! command -v python3 &>/dev/null; then
+    log "❌ 需要 python3"
+    exit 1
+fi
+
+case "${1:-}" in
+    daemon)
+        REQUIREMENT="${2:-}"
+        if [[ -z "$REQUIREMENT" ]]; then
+            log "❌ 需要提供需求描述"
+            exit 1
+        fi
+        if [[ -f "$PIDFILE" ]]; then
+            OLD_PID=$(cat "$PIDFILE")
+            if kill -0 "$OLD_PID" 2>/dev/null; then
+                log "⚠️ 守护进程已在运行 (PID: $OLD_PID)，先停止..."
+                kill "$OLD_PID" || true
+                sleep 2
+            fi
+            rm -f "$PIDFILE"
+        fi
+        log "🚀 启动守护进程，需求: $REQUIREMENT"
+        # 先 init 项目
+        python3 "$CLI" init "$REQUIREMENT"
+        # 再启动守护进程（后台）
+        nohup python3 "$DAEMON" --tick 60 --health 300 --report 3600 > "$SCRIPT_DIR/logs/daemon.log" 2>&1 &
+        NEW_PID=$!
+        echo $NEW_PID > "$PIDFILE"
+        log "✅ 守护进程已启动 (PID: $NEW_PID)"
+        log "   日志: tail -f $SCRIPT_DIR/logs/daemon.log"
+        ;;
+
+    daemon-stop)
+        if [[ -f "$PIDFILE" ]]; then
+            PID=$(cat "$PIDFILE")
+            if kill -0 "$PID" 2>/dev/null; then
+                kill "$PID"
+                log "🛑 已发送停止信号给 PID $PID"
+            else
+                log "⚠️ 进程已不存在"
+            fi
+            rm -f "$PIDFILE"
+        else
+            log "⚠️ 未找到 PID 文件"
+        fi
+        ;;
+
+    init)
+        shift
+        python3 "$CLI" init "$@"
+        ;;
+
+    tick)
+        python3 "$CLI" tick
+        ;;
+
+    status)
+        python3 "$CLI" status
+        ;;
+
+    board)
+        python3 "$CLI" board
+        ;;
+
+    approve)
+        shift
+        python3 "$CLI" approve "$@"
+        ;;
+
+    reject)
+        shift
+        python3 "$CLI" reject "$@"
+        ;;
+
+    health)
+        python3 "$CLI" health
+        ;;
+
+    recover)
+        python3 "$CLI" recover
+        ;;
+
+    report)
+        python3 "$CLI" report
+        ;;
+
+    inbox)
+        python3 "$CLI" inbox
+        ;;
+
+    send)
+        shift
+        python3 "$CLI" send "$@"
+        ;;
+
+    *)
+        show_help
+        ;;
+esac

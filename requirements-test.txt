@@ -1,0 +1,49 @@
+# CMDB 测试依赖
+# 测试总监维护
+# 安装命令: pip install -r requirements-test.txt
+
+# ===== 单元测试 =====
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-html>=3.2.0
+pytest-xdist>=3.3.0
+pytest-asyncio>=0.21.0
+factory-boy>=3.3.0
+faker>=19.0.0
+
+# ===== API测试 =====
+httpx>=0.24.0
+requests>=2.31.0
+
+# ===== E2E测试 =====
+playwright>=1.40.0
+pytest-playwright>=0.4.0
+
+# ===== 性能测试 =====
+locust>=2.18.0
+
+# ===== 安全测试 =====
+bandit>=1.7.5
+safety>=2.3.0
+semgrep>=1.50.0
+
+# ===== 代码质量 =====
+black>=23.0.0
+flake8>=6.1.0
+mypy>=1.6.0
+pylint>=3.0.0
+
+# ===== 数据库测试 =====
+pytest-postgresql>=5.0.0
+neo4j>=5.14.0
+redis>=5.0.0
+sqlalchemy-utils>=0.41.0
+
+# ===== 模拟与捕捉 =====
+respx>=0.20.0
+mock>=5.1.0
+freezegun>=1.2.0
+
+# ===== 报告 =====
+allure-pytest>=2.13.0
+junit-xml>=1.9

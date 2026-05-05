@@ -1,0 +1,20 @@
+{
+  "msg_id": "697adaf5",
+  "msg_type": "review_request",
+  "from_agent": "总管",
+  "to_agent": "总管",
+  "task_id": "2a219567",
+  "phase": "架构",
+  "payload": {
+    "title": "架构 审核请求",
+    "description": "架构总监 已完成 架构 阶段，请评审交付物。",
+    "deliverable_path": "architecture_design_v1.md",
+    "gate": true
+  },
+  "created_at": "2026-05-04T16:17:29.855801",
+  "priority": 2,
+  "retry_count": 0,
+  "max_retries": 3,
+  "deadline": null,
+  "parent_msg_id": null
+}

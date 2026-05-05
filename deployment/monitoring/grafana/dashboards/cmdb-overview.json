@@ -1,0 +1,181 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "collapsed": false,
+      "datasource": "Prometheus",
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 0},
+      "id": 1,
+      "panels": [],
+      "title": "📊 服务健康概览",
+      "type": "row"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": 0},
+              {"color": "green", "value": 1}
+            ]
+          }
+        }
+      },
+      "gridPos": {"h": 4, "w": 4, "x": 0, "y": 1},
+      "id": 2,
+      "options": {"colorMode": "background", "graphMode": "none", "orientation": "horizontal"},
+      "pluginVersion": "10.3.1",
+      "targets": [
+        {"expr": "up{job=\"cmdb-api\"}", "refId": "A"}
+      ],
+      "title": "API 状态",
+      "type": "stat"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": 0},
+              {"color": "green", "value": 1}
+            ]
+          }
+        }
+      },
+      "gridPos": {"h": 4, "w": 4, "x": 4, "y": 1},
+      "id": 3,
+      "options": {"colorMode": "background", "graphMode": "none", "orientation": "horizontal"},
+      "targets": [
+        {"expr": "up{job=\"cmdb-web\"}", "refId": "A"}
+      ],
+      "title": "Web 状态",
+      "type": "stat"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "min": 0,
+          "color": {"mode": "palette-classic"}
+        }
+      },
+      "gridPos": {"h": 8, "w": 16, "x": 8, "y": 1},
+      "id": 4,
+      "options": {"legend": {"displayMode": "table", "placement": "right", "calcs": ["mean", "max", "p99"]}},
+      "targets": [
+        {"expr": "histogram_quantile(0.99, rate(http_request_duration_seconds_bucket{job=\"cmdb-api\"}[5m])) * 1000", "legendFormat": "P99", "refId": "A"},
+        {"expr": "histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{job=\"cmdb-api\"}[5m])) * 1000", "legendFormat": "P95", "refId": "B"},
+        {"expr": "histogram_quantile(0.50, rate(http_request_duration_seconds_bucket{job=\"cmdb-api\"}[5m])) * 1000", "legendFormat": "P50", "refId": "C"}
+      ],
+      "title": "API 响应时间",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "datasource": "Prometheus",
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 9},
+      "id": 10,
+      "panels": [],
+      "title": "📊 业务指标",
+      "type": "row"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "color": {"mode": "thresholds"},
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": 0},
+              {"color": "yellow", "value": 0.05},
+              {"color": "red", "value": 0.1}
+            ]
+          }
+        }
+      },
+      "gridPos": {"h": 6, "w": 8, "x": 0, "y": 10},
+      "id": 11,
+      "options": {"orientation": "auto"},
+      "targets": [
+        {"expr": "rate(cmdb_discovery_failures_total[10m]) / rate(cmdb_discovery_attempts_total[10m])", "refId": "A"}
+      ],
+      "title": "自动发现失败率",
+      "type": "gauge"
+    },
+    {
+      "datasource": "Loki",
+      "gridPos": {"h": 12, "w": 16, "x": 8, "y": 10},
+      "id": 20,
+      "options": {"showLabels": false, "showTime": true, "wrapLogMessage": true},
+      "targets": [
+        {"expr": "{job=\"cmdb-api\", level=\"error\"} |= \"\"", "refId": "A"}
+      ],
+      "title": "API 错误日志",
+      "type": "logs"
+    },
+    {
+      "collapsed": false,
+      "datasource": "Prometheus",
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 22},
+      "id": 30,
+      "panels": [],
+      "title": "🛠️ 基础设施",
+      "type": "row"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {
+        "defaults": {"unit": "percent", "min": 0, "max": 100}
+      },
+      "gridPos": {"h": 6, "w": 8, "x": 0, "y": 23},
+      "id": 31,
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}},
+      "targets": [
+        {"expr": "redis_memory_used_bytes / redis_memory_max_bytes * 100", "legendFormat": "Redis 内存", "refId": "A"}
+      ],
+      "title": "Redis 内存使用率",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["cmdb", "devops"],
+  "templating": {"list": []},
+  "time": {"from": "now-1h", "to": "now"},
+  "timepicker": {},
+  "timezone": "Asia/Shanghai",
+  "title": "CMDB 运维监控看板",
+  "uid": "cmdb-overview",
+  "version": 1
+}

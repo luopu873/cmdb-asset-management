@@ -1,0 +1,19 @@
+{
+  "msg_id": "f099d27a",
+  "msg_type": "status_report",
+  "from_agent": "运维总监",
+  "to_agent": "总管",
+  "task_id": "b2111982",
+  "phase": "部署",
+  "payload": {
+    "progress": 100,
+    "deliverable_path": "docker-compose.yml + 部署手册 + 监控配置",
+    "url": "http://cmdb.company.com"
+  },
+  "created_at": "2026-05-04T17:43:35.837789",
+  "priority": 1,
+  "retry_count": 0,
+  "max_retries": 3,
+  "deadline": null,
+  "parent_msg_id": null
+}

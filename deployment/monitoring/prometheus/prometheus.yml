@@ -1,0 +1,68 @@
+# =============================================================================
+# Prometheus 配置 - CMDB 全栈监控
+# =============================================================================
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: cmdb
+    replica: '{{.ExternalURL}}'
+
+# 规则文件
+rule_files:
+  - '/etc/prometheus/alerts/*.yml'
+
+# 告警通道（可扩展为飞书/Alertmanager/PagerDuty）
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+scrape_configs:
+  # Prometheus 自身
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # CMDB API
+  - job_name: 'cmdb-api'
+    static_configs:
+      - targets: ['cmdb-api:8000']
+    metrics_path: /metrics
+    scrape_interval: 10s
+
+  # CMDB Web (Nginx stub_status 需要 Nginx 配置支持)
+  - job_name: 'cmdb-web'
+    static_configs:
+      - targets: ['cmdb-web:80']
+    metrics_path: /stub_status
+
+  # PostgreSQL (pg_exporter 需单独部署)
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres:5432']
+    # 如果使用 postgres_exporter，目标改为 postgres_exporter:9187
+
+  # Redis (redis_exporter 需单独部署)
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+    # 如果使用 redis_exporter，目标改为 redis_exporter:9121
+
+  # Celery Worker / Beat
+  - job_name: 'celery-worker'
+    static_configs:
+      - targets: ['celery-worker:8000']
+    metrics_path: /metrics
+
+  # cAdvisor / Node Exporter 如果有外部部署
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: []
+    # 填充实际节点
+
+  # Docker 容器监控（需要通过 cadvisor 或 docker daemon metrics）
+  - job_name: 'docker'
+    static_configs:
+      - targets: []
+    # 填充 cadvisor:8080

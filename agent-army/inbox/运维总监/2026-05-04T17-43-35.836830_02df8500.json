@@ -1,0 +1,21 @@
+{
+  "msg_id": "02df8500",
+  "msg_type": "task_assign",
+  "from_agent": "总管",
+  "to_agent": "运维总监",
+  "task_id": "b2111982",
+  "phase": "部署",
+  "payload": {
+    "title": "阶段8: 部署",
+    "description": "搭建CMDB资产管理系统，支持服务器自动发现和拓扑关系",
+    "previous_phase": "测试",
+    "previous_deliverable": "测试报告 + Bug清单 + 质量结论",
+    "deliverable_template": "docker-compose.yml + 部署手册 + 监控配置"
+  },
+  "created_at": "2026-05-04T17:43:35.836830",
+  "priority": 1,
+  "retry_count": 0,
+  "max_retries": 3,
+  "deadline": "2026-05-04T21:43:35.836304",
+  "parent_msg_id": null
+}

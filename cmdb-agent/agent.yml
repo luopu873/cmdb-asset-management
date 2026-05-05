@@ -1,0 +1,7 @@
+agent_id: agent-01
+cmdb_server: http://cmdb-api:8000
+discovery_interval: 300
+modes:
+  - ssh
+  - snmp
+  # - cloud_api

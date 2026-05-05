@@ -1,0 +1,18 @@
+{
+  "msg_id": "b1ae13a7",
+  "msg_type": "status_report",
+  "from_agent": "市场总监",
+  "to_agent": "总管",
+  "task_id": "59ef9df5",
+  "phase": "调研",
+  "payload": {
+    "progress": 100,
+    "deliverable_path": "market_report_v1.md"
+  },
+  "created_at": "2026-05-04T16:17:29.845215",
+  "priority": 1,
+  "retry_count": 0,
+  "max_retries": 3,
+  "deadline": null,
+  "parent_msg_id": null
+}

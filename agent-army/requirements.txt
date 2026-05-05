@@ -1,0 +1,5 @@
+# CMDB Agent Army 依赖
+# 安装: pip install -r requirements.txt
+
+# 本地运行无外部依赖，仅需标准库
+# Python >= 3.10

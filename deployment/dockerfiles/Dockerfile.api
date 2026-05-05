@@ -1,0 +1,72 @@
+# =============================================================================
+# CMDB API - FastAPI 服务 Dockerfile
+# 运维总监提供 | 多阶段构建（开发 / 生产）
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 阶段 1: 基础依赖（在本地开发时可以用此阶段作为开发容器）
+# -----------------------------------------------------------------------------
+FROM python:3.11-slim-bookworm AS base
+
+WORKDIR /app
+
+# 安装系统依赖
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    libpq-dev \
+    libffi-dev \
+    netcat-traditional \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# 安装 Python 依赖（利用缓存层）
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# -----------------------------------------------------------------------------
+# 阶段 2: 开发（包含调试工具）
+# -----------------------------------------------------------------------------
+FROM base AS development
+
+RUN pip install --no-cache-dir debugpy pytest pytest-cov black isort mypy
+
+COPY . .
+
+EXPOSE 8000
+
+CMD ["uvicorn", "cmdb_api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+# -----------------------------------------------------------------------------
+# 阶段 3: 生产（精简、安全）
+# -----------------------------------------------------------------------------
+FROM python:3.11-slim-bookworm AS production
+
+WORKDIR /app
+
+# 安装最小运行时依赖
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq5 \
+    curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd -r cmdb && useradd -r -g cmdb cmdb
+
+# 复制依赖并安装
+COPY --from=base /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
+COPY --from=base /usr/local/bin /usr/local/bin
+
+# 复制应用代码
+COPY . .
+
+# 创建日志目录并授权
+RUN mkdir -p /app/logs && chown -R cmdb:cmdb /app
+
+# 使用非 root 用户运行
+USER cmdb
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD curl -fsS http://localhost:8000/health || exit 1
+
+# 使用 gunicorn + uvicorn worker 启动
+CMD ["sh", "-c", "gunicorn cmdb_api.main:app -w ${WORKERS:-4} -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --access-logfile - --error-logfile -"]

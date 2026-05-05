@@ -1,0 +1,21 @@
+{
+  "msg_id": "bb51dc76",
+  "msg_type": "task_assign",
+  "from_agent": "总管",
+  "to_agent": "数据总监",
+  "task_id": "159ac388",
+  "phase": "数据",
+  "payload": {
+    "title": "阶段5: 数据",
+    "description": "搭建CMDB资产管理系统，支持服务器自动发现和拓扑关系",
+    "previous_phase": "安全",
+    "previous_deliverable": "security_design_v1.md",
+    "deliverable_template": "data_model_v1.md + migration_v1.sql"
+  },
+  "created_at": "2026-05-04T17:41:03.302812",
+  "priority": 1,
+  "retry_count": 0,
+  "max_retries": 3,
+  "deadline": "2026-05-04T21:41:03.302201",
+  "parent_msg_id": null
+}
